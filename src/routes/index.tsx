@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState, type ReactNode } from 'react';
-import { ArrowRight, ArrowLeft, Check, CheckCheck, ChevronRight, FileText, MessageSquare, BarChart3, Fingerprint, LockKeyhole, Download, BookOpen, Layers, Video, Users, Sparkles, CircleCheck, TrendingUp } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, CheckCheck, MessageSquare, BarChart3, Fingerprint, LockKeyhole, BookOpen, Layers, Video, Users, CircleCheck, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -24,12 +24,6 @@ const formats = [
   { label: 'Actionable Toolkit / Checklists', icon: Layers },
   { label: 'Pre-Recorded Video Masterclass', icon: Video },
   { label: '1-on-1 Consulting / Strategy Calls', icon: Users },
-];
-const reviewRows = [
-  ['The Sales Page', "What are the 3 most important benefits the customer needs to see before clicking 'Buy'?"],
-  ['Checkout & Delivery', 'Frictionless checkout and automated, instant digital file delivery via Whop.'],
-  ['Marketing Materials', 'Which launch assets feel most natural for your brand? (e.g., Instagram Carousels, dedicated Reels, email newsletters).'],
-  ['Post-Launch Review', 'Agree on a date to review sales data, customer feedback, and conversion rates to optimize the funnel.'],
 ];
 function Brand() { return <div className="brand"><div className="brand-icon"><CheckCheck size={22}/></div><div><div className="brand-name">Zero-Risk Partnership</div><div className="brand-caption">Operator × Creator</div></div></div>; }
 function FieldCard({ title, description, icon, children }: { title: string; description?: string; icon: ReactNode; children: ReactNode }) {
