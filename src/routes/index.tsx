@@ -17,7 +17,8 @@ export const Route = createFileRoute('/')({
   component: Index,
 });
 
-type Screen = 'signals' | 'offer' | 'lead' | 'dashboard';
+type Screen = 'signals' | 'offer' | 'lead';
+const WHOP_URL = 'https://whop.com/andrewsandstrom-digital/andrew-sandstrom-digital-monetize-book/';
 const formats = [
   { label: 'Ebook / Written Guide', icon: BookOpen },
   { label: 'Actionable Toolkit / Checklists', icon: Layers },
@@ -47,16 +48,14 @@ function Index() {
   const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
-  const [generated, setGenerated] = useState(false);
-  const stage = screen === 'signals' ? 1 : screen === 'offer' ? 2 : screen === 'lead' ? 3 : 4;
+  const stage = screen === 'signals' ? 1 : screen === 'offer' ? 2 : 3;
   const go = (next: Screen) => { setScreen(next); window.scrollTo({ top: 0, behavior: 'instant' }); };
-  const navigate = (next: Screen) => go(next === 'dashboard' && !generated ? 'lead' : next);
   const navItems = [
     { screen: 'signals' as const, title: 'Audience Signals', short: 'Signals', note: 'Understand the demand', icon: MessageSquare, number: '01' },
     { screen: 'offer' as const, title: 'Digital Offer', short: 'Offer', note: 'Define the transformation', icon: Layers, number: '02' },
-    { screen: 'dashboard' as const, title: 'Your Dashboard', short: 'Dashboard', note: 'Bring it all together', icon: BarChart3, number: '03' },
+    { screen: 'lead' as const, title: 'Your Blueprint', short: 'Blueprint', note: 'Bring it all together', icon: BarChart3, number: '03' },
   ];
-  const isActive = (id: Screen) => screen === id || (screen === 'lead' && id === 'dashboard');
+  const isActive = (id: Screen) => screen === id;
   return <div className="app-shell">
     <aside className="desktop-sidebar"><Brand/><div className="sidebar-intro">YOUR PARTNERSHIP ROADMAP</div><nav className="sidebar-nav" aria-label="Partnership steps">{navItems.map(item => <Button key={item.screen} variant="ghost" className="nav-item" data-active={isActive(item.screen)} aria-current={isActive(item.screen) ? 'step' : undefined} onClick={() => navigate(item.screen)}><span className="nav-number">{(item.screen === 'signals' && stage > 1) || (item.screen === 'offer' && stage > 2) ? <Check size={13}/> : item.number}</span><div><div className="nav-title">{item.title}</div><div className="nav-note">{item.note}</div></div></Button>)}</nav><div className="sidebar-bottom"><LockKeyhole size={17} className="mb-3"/><strong>Your expertise. Our execution.</strong><br/>One zero-risk partnership.<div className="mt-5 text-[9px]">ANDREW SANDSTROM DIGITAL</div></div></aside>
     <div className="main-shell"><header className="topbar"><div className="mobile-brand"><Brand/></div><div className="topbar-title">Partnership Conversation Checklist</div><div className="demo-badge"><span className="status-dot"/> INTERACTIVE DEMO</div></header>
