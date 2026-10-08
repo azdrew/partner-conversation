@@ -32,6 +32,7 @@
   --primary: oklch(0 0 0);
   --accent: oklch(0.935 0.001 286);
   --border: oklch(0.875 0.002 286);
+  --ink-muted: oklch(0.52 0.002 286);
   --radius: 6px;
   --shadow-paper: 0 2px 5px oklch(0 0 0 / 0.025);
 }
@@ -68,6 +69,21 @@
 .progress-track { display: flex; gap: 5px; margin-bottom: 28px; }
 .progress-segment { height: 3px; flex: 1; background: var(--border); }
 .progress-segment[data-filled=true] { background: var(--foreground); }
+.notice-block { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 300ms ease, opacity 240ms ease; margin-bottom: 16px; }
+.notice-block[data-closing=true] { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
+.notice-clip { overflow: hidden; min-height: 0; }
+.notice-banner { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; box-shadow: var(--shadow-paper); }
+.notice-icon { flex-shrink: 0; color: var(--ink-muted); }
+.notice-text { flex: 1; text-align: left; background: transparent; border: 0; padding: 0; font: inherit; font-size: 11px; line-height: 1.7; color: var(--foreground); cursor: pointer; }
+.notice-hint { color: var(--ink-muted); }
+.notice-text:hover .notice-hint { text-decoration: underline; }
+.notice-close { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 4px; background: transparent; color: var(--ink-muted); cursor: pointer; transition: color 150ms ease, background 150ms ease; }
+.notice-close:hover { color: var(--foreground); background: var(--background); }
+.notice-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms ease; }
+.notice-expand[data-open=true] { grid-template-rows: 1fr; }
+.notice-expand > div { overflow: hidden; min-height: 0; }
+.notice-steps { margin: 8px 0 0; padding: 13px 16px 13px 32px; background: var(--background); border: 1px solid var(--border); border-radius: 6px; font-size: 11px; line-height: 1.9; }
+.notice-steps strong { font-weight: 800; }
 .form-stack { display: grid; gap: 16px; }
 .field-card { padding: 23px 25px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-paper); }
 .field-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 9px; font-size: 13px; font-weight: 800; }
