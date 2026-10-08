@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState, type ReactNode } from 'react';
-import { ArrowRight, ArrowLeft, Check, CheckCheck, MessageSquare, BarChart3, Fingerprint, LockKeyhole, BookOpen, Layers, Video, Users, CircleCheck, TrendingUp } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, CheckCheck, MessageSquare, BarChart3, Fingerprint, LockKeyhole, BookOpen, Layers, Video, Users, CircleCheck, TrendingUp, Info, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -31,6 +31,9 @@ function FieldCard({ title, description, icon, children }: { title: string; desc
 }
 function Index() {
   const [screen, setScreen] = useState<Screen>('signals');
+  const [bannerVisible, setBannerVisible] = useState(true);
+  const [bannerClosing, setBannerClosing] = useState(false);
+  const [instructionsOpen, setInstructionsOpen] = useState(false);
   const [questions, setQuestions] = useState(['', '', '']);
   const [content, setContent] = useState('');
   const [monetization, setMonetization] = useState('');
