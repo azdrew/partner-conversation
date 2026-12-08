@@ -146,7 +146,7 @@ function Index() {
   const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
-  const [formError, setFormError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({ firstName: "", email: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const stage = screen === "signals" ? 1 : screen === "offer" ? 2 : screen === "lead" ? 3 : 4;
@@ -202,11 +202,12 @@ function Index() {
 
     const parsedLead = leadSchema.safeParse({ firstName, email });
     if (!parsedLead.success) {
-      setFormError(parsedLead.error.issues[0]?.message ?? "Check your details and try again.");
+      const errors = parsedLead.error.flatten().fieldErrors;
+      setFieldErrors({ firstName: errors.firstName?.[0] ?? "", email: errors.email?.[0] ?? "" });
       return;
     }
 
-    setFormError("");
+    setFieldErrors({ firstName: "", email: "" });
     setIsSubmitting(true);
     try {
       await fetch(GOOGLE_FORM_ACTION, {
@@ -297,15 +298,20 @@ function Index() {
                     value={firstName}
                     onChange={(event) => {
                       setFirstName(event.target.value);
-                      setFormError("");
+                      setFieldErrors((errors) => ({ ...errors, firstName: "" }));
                     }}
                     placeholder="Your first name"
                     autoComplete="given-name"
                     maxLength={100}
-                    aria-invalid={Boolean(formError)}
-                    aria-describedby={formError ? "lead-form-error" : undefined}
+                    aria-invalid={Boolean(fieldErrors.firstName)}
+                    aria-describedby={fieldErrors.firstName ? "first-name-error" : undefined}
                     required
                   />
+                  {fieldErrors.firstName && (
+                    <p className="form-error text-sm font-normal" id="first-name-error" role="alert">
+                      {fieldErrors.firstName}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="creator-email">Creator Email Address</label>
@@ -316,21 +322,21 @@ function Index() {
                     value={email}
                     onChange={(event) => {
                       setEmail(event.target.value);
-                      setFormError("");
+                      setFieldErrors((errors) => ({ ...errors, email: "" }));
                     }}
                     placeholder="you@example.com"
                     autoComplete="email"
                     maxLength={255}
-                    aria-invalid={Boolean(formError)}
-                    aria-describedby={formError ? "lead-form-error" : undefined}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={fieldErrors.email ? "creator-email-error" : undefined}
                     required
                   />
+                  {fieldErrors.email && (
+                    <p className="form-error text-sm font-normal" id="creator-email-error" role="alert">
+                      {fieldErrors.email}
+                    </p>
+                  )}
                 </div>
-                {formError && (
-                  <p className="form-error" id="lead-form-error" role="alert">
-                    {formError}
-                  </p>
-                )}
                 <Button className="download-action" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
                   {isSubmitting ? (
                     <>
