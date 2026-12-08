@@ -18,7 +18,7 @@ import {
   Info,
   X,
   FileText,
-  Download,
+  Printer,
   LoaderCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -53,9 +53,6 @@ export const Route = createFileRoute("/")({
 });
 
 type Screen = "signals" | "offer" | "lead" | "dashboard";
-
-const WHOP_URL =
-  "https://whop.com/andrewsandstrom-digital/andrew-sandstrom-digital-monetize-book/";
 
 const formats = [
   { label: "Ebook / Written Guide", icon: BookOpen },
@@ -637,12 +634,8 @@ function Index() {
                     </div>
                   ))}
                 </section>
-                <Button
-                  className="download-action"
-                  type="button"
-                  onClick={() => window.open(WHOP_URL, "_blank", "noopener,noreferrer")}
-                >
-                  Download Complete Framework Blueprint (PDF) <Download />
+                <Button className="download-action" type="button" onClick={() => window.print()}>
+                  Print / Save Blueprint (PDF) <Printer />
                 </Button>
                 <div className="actions">
                   <Button variant="ghost" className="text-xs px-0" onClick={() => go("lead")}>

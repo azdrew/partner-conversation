@@ -166,4 +166,21 @@ textarea.form-input { height: 90px; min-height: 80px; resize: vertical; line-hei
   .page-footer { gap: 15px; line-height: 1.8; }
 }
 @media (prefers-reduced-motion: reduce) { .screen-enter { animation: none; } }
-@media print { .desktop-sidebar, .topbar, .mobile-nav, .actions, .download-action, .page-footer, .progress-track, .step-eyebrow { display: none; } .main-shell { margin: 0; } .content { padding: 0; max-width: none; } .document, .review-matrix { break-inside: avoid; } body { background: var(--card); } }
+@media print {
+  .desktop-sidebar,
+  .topbar,
+  .mobile-nav,
+  .actions,
+  .download-action,
+  .page-footer,
+  .progress-track,
+  .step-eyebrow,
+  .page-heading,
+  .page-subtitle {
+    display: none;
+  }
+  .main-shell { margin: 0; }
+  .content { padding: 0; max-width: none; }
+  .document, .review-matrix { break-inside: avoid; }
+  body { background: var(--card); }
+}
