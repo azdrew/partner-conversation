@@ -183,17 +183,18 @@ function Index() {
     window.setTimeout(() => setBannerVisible(false), 300);
   };
   const checklistDetails: ChecklistDetails = {
-    questions,
-    content,
-    monetization,
-    demand,
-    audience,
-    problem,
-    result,
+    questions: questions.map((question) => question.trim() || "None"),
+    content: content.trim() || "None",
+    monetization: monetization.trim() || "None",
+    demand: demand.trim() || "None",
+    audience: audience.trim() || "None",
+    problem: problem.trim() || "None",
+    result: result.trim() || "None",
     selectedFormats,
   };
 
-  const submitLead = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    console.log("Submitting Screen 3", { firstName, email });
     event.preventDefault();
     if (isSubmitting) return;
 
@@ -286,7 +287,7 @@ function Index() {
                 to achieve. Bring this to our call, and we will leave with a clear product roadmap, a launch
                 timeline, and a defined zero-risk partnership agreement.
               </p>
-              <form className="conversion-form" onSubmit={submitLead} noValidate>
+              <form className="conversion-form" onSubmit={handleSubmit} noValidate>
                 <div>
                   <label htmlFor="first-name">First Name</label>
                   <Input

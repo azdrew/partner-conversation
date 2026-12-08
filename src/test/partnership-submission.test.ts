@@ -47,4 +47,16 @@ describe("Partnership submission", () => {
   it("prefixes every checklist summary with the partner checklist tag", () => {
     expect(buildPartnershipSummary(details).startsWith("[Partner Checklist]\n")).toBe(true);
   });
+
+  it("defaults unanswered checklist fields to None in the payload", () => {
+    const body = buildGoogleFormBody({ firstName: "Andrew", email: "creator@example.com" }, {
+      questions: [], content: "", monetization: "", demand: "", audience: "",
+      problem: "", result: "", selectedFormats: [],
+    });
+    expect(body.get("entry.839337160")).toBe([
+      "[Partner Checklist]", "Recurring questions: None", "High-performing content: None",
+      "Current monetization: None", "Demand pattern: None", "Target audience: None",
+      "Core problem: None", "Useful result: None", "Product formats: None",
+    ].join("\n"));
+  });
 });

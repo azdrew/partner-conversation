@@ -30,7 +30,7 @@ export type ChecklistDetails = {
 
 function concise(value: string): string {
   const normalized = value.trim().replace(/\s+/g, " ");
-  return normalized ? normalized.slice(0, 240) : "Not provided";
+  return (normalized || "None").slice(0, 240);
 }
 
 export function buildPartnershipSummary(details: ChecklistDetails): string {
