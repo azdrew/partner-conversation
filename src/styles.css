@@ -126,6 +126,9 @@ textarea.form-input { height: 90px; min-height: 80px; resize: vertical; line-hei
 .matrix-row > div { padding: 18px; }
 .matrix-row > div:first-child { font-weight: 700; border-right: 1px solid var(--border); background: var(--background); }
 .download-action { margin-top: 23px; width: 100%; height: auto; min-height: 48px; padding: 13px; white-space: normal; font-size: 11px; }
+.form-error { margin: -5px 0 0; color: var(--foreground); font-size: 11px; font-weight: 700; line-height: 1.6; }
+.loading-spinner { animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .mobile-nav, .mobile-brand { display: none; }
 .screen-enter { animation: arrive 250ms ease-out; }
 @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
